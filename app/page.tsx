@@ -1,4 +1,16 @@
+import { FaChessKnight, FaGithub, FaLinkedin } from "react-icons/fa6";
+import { Mail } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
+
+const linkedin = "https://www.linkedin.com/in/williamjwu8";
+const email = "mailto:williamjwu8@gmail.com";
+const links = [
+  { label: "LinkedIn", href: linkedin, Icon: FaLinkedin },
+  { label: "GitHub", href: "https://github.com/williamjwu8", Icon: FaGithub },
+  { label: "Chess.com", href: "https://www.chess.com/member/bluewoods", Icon: FaChessKnight },
+  { label: "Email", href: email, Icon: Mail },
+];
+const textLink = "text-accent underline underline-offset-[.2em]";
 
 export default function Home() {
   return (
@@ -15,6 +27,19 @@ export default function Home() {
             hey, i'm william
           </h1>
           <p className="text-muted">electrical engineering &amp; computer science @ uc berkeley</p>
+          <nav aria-label="Contact and profiles" className="mt-4 flex justify-center gap-1">
+            {links.map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                aria-label={label}
+                title={label}
+                className="grid size-11 place-items-center rounded-full text-muted hover:text-ink motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
+              >
+                <Icon size={21} aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
         </div>
         <section id="bio" className="mx-auto max-w-xl border-t border-line pt-8 pb-16">
           <h2 className="font-serif text-[1.55rem] tracking-[-0.04em]">bio</h2>
@@ -24,10 +49,14 @@ export default function Home() {
               in my free time, i love to play chess, run, and watch cdramas.
             </p>
             <p>
-              i'm currently on the course staff for{" "}
-              <a className="text-accent underline underline-offset-[.2em]" href="https://cs170.org/">cs 170</a>.
+              i'm currently on course staff for{" "}
+              <a className={textLink} href="https://cs170.org/">cs 170</a>.
               i spent the past two summers as a software development engineer intern on amazon's
               business data technologies team.
+            </p>
+            <p>
+              feel free to reach out via <a className={textLink} href={email}>email</a>{" "}
+              or connect on <a className={textLink} href={linkedin}>linkedin</a> :)
             </p>
           </div>
         </section>
