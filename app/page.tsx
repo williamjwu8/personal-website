@@ -59,8 +59,9 @@ export default function Home() {
             <p>
               i'm currently on course staff for{" "}
               <a className={textLink} href="https://cs170.org/">cs 170</a>.
-              i spent the past two summers as a software development engineer intern on amazon's
-              business data technologies team.
+              this upcoming summer, i'll be a quantitative trader intern at optiver.
+              i spent the past two summers as a software development engineer intern at
+              amazon on their business data technologies team.
             </p>
             <p>feel free to reach out via email or connect on linkedin :)</p>
           </div>
