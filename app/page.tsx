@@ -1,4 +1,4 @@
-import { FaChessKnight, FaGithub, FaLinkedin } from "react-icons/fa6";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { Mail } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -7,7 +7,7 @@ const email = "mailto:williamjwu8@gmail.com";
 const links = [
   { label: "LinkedIn", href: linkedin, Icon: FaLinkedin },
   { label: "GitHub", href: "https://github.com/williamjwu8", Icon: FaGithub },
-  { label: "Chess.com", href: "https://www.chess.com/member/bluewoods", Icon: FaChessKnight },
+  { label: "Chess.com", href: "https://www.chess.com/member/bluewoods" },
   { label: "Email", href: email, Icon: Mail },
 ];
 const textLink = "text-accent underline underline-offset-[.2em]";
@@ -36,7 +36,15 @@ export default function Home() {
                 title={label}
                 className="grid size-11 place-items-center rounded-full text-muted hover:text-ink motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
               >
-                <Icon size={21} aria-hidden="true" />
+                {Icon ? (
+                  <Icon size={21} aria-hidden="true" />
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="size-[23px] bg-current"
+                    style={{ mask: "url(/chess.ico) center / contain no-repeat" }}
+                  />
+                )}
               </a>
             ))}
           </nav>
@@ -54,10 +62,7 @@ export default function Home() {
               i spent the past two summers as a software development engineer intern on amazon's
               business data technologies team.
             </p>
-            <p>
-              feel free to reach out via <a className={textLink} href={email}>email</a>{" "}
-              or connect on <a className={textLink} href={linkedin}>linkedin</a> :)
-            </p>
+            <p>feel free to reach out via email or connect on linkedin :)</p>
           </div>
         </section>
       </main>

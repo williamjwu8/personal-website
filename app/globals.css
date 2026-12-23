@@ -18,11 +18,11 @@
 }
 
 :root[data-theme="dark"] {
-  --paper: #191d19;
-  --ink: #e9ece4;
-  --muted: #b1b8ad;
-  --line: #3b423b;
-  --accent: #b0c8a8;
+  --paper: #000000;
+  --ink: #ededed;
+  --muted: #b5b5b5;
+  --line: #333333;
+  --accent: #d4d4d4;
 }
 
 @media (prefers-reduced-motion: no-preference) {
