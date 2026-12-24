@@ -1,3 +1,4 @@
+import { Status } from "./status";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { Mail } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
@@ -49,7 +50,7 @@ export default function Home() {
             ))}
           </nav>
         </div>
-        <section id="bio" className="mx-auto max-w-xl border-t border-line pt-8 pb-16">
+        <section id="bio" className="mx-auto max-w-xl border-t border-line pt-8 pb-8">
           <h2 className="font-serif text-[1.55rem] tracking-[-0.04em]">bio</h2>
           <div className="mt-[.65rem] space-y-[.65rem] leading-7 text-muted">
             <p>
@@ -66,6 +67,7 @@ export default function Home() {
             <p>feel free to reach out via email or connect on linkedin :)</p>
           </div>
         </section>
+        <Status />
       </main>
     </div>
   );

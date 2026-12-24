@@ -6,3 +6,11 @@ next-env.d.ts
 *.tsbuildinfo
 .DS_Store
 .vercel/
+.env*
+
+# Local secrets and private keys
+*.key
+*.pem
+!app/api/timezone/public.pem
+*.p12
+*.pfx
