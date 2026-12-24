@@ -4,6 +4,7 @@ import "./globals.css";
 export const metadata = {
   title: "william wu",
   description: "william wu · uc berkeley",
+  icons: { icon: "/wu-light.svg" },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

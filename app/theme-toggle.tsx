@@ -6,10 +6,18 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
 export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { resolvedTheme, systemTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const reduceMotion = useReducedMotion();
   useEffect(() => setMounted(true), []);
+
+  // The tab follows the device even when the page has a saved theme override.
+  useEffect(() => {
+    if (!systemTheme) return;
+    const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (favicon) favicon.href = `/wu-${systemTheme}.svg`;
+  }, [systemTheme]);
+
   const dark = mounted && resolvedTheme === "dark";
   const target = dark ? "light" : "dark";
   const Icon = dark ? Sun : Moon;
