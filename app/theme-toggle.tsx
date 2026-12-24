@@ -11,11 +11,13 @@ export function ThemeToggle() {
   const reduceMotion = useReducedMotion();
   useEffect(() => setMounted(true), []);
 
-  // The tab follows the device even when the page has a saved theme override.
   useEffect(() => {
     if (!systemTheme) return;
-    const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (favicon) favicon.href = `/wu-${systemTheme}.svg`;
+    // Reinsert the matching icon for browsers that cache the previous selection.
+    const favicon = document.querySelector<HTMLLinkElement>(
+      `link[rel="icon"][href="/wu-${systemTheme}.svg"]`,
+    );
+    if (favicon) document.head.appendChild(favicon);
   }, [systemTheme]);
 
   const dark = mounted && resolvedTheme === "dark";

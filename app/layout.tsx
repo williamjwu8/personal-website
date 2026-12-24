@@ -4,7 +4,12 @@ import "./globals.css";
 export const metadata = {
   title: "william wu",
   description: "william wu · uc berkeley",
-  icons: { icon: "/wu-light.svg" },
+  icons: {
+    icon: [
+      { url: "/wu-light.svg", media: "(prefers-color-scheme: light)" },
+      { url: "/wu-dark.svg", media: "(prefers-color-scheme: dark)" },
+    ],
+  },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
